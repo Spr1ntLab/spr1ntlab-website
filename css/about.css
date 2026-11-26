@@ -46,93 +46,147 @@
 /* ===== END D05 — ABOUT INTRO ===== */
 
 /* ===== START D06 — DIRECTORS | OWNED SELECTORS: .about-directors, .director-card and children ===== */
-/* Add only D06 — DIRECTORS rules for .about-directors, .director-card and children here. */
 .about-directors {
-  display: flex;
-  justify-content: center;
-  background: #004047;
-}
-.about-directors-container {
-  display: flex;
-  flex-direction: column;
-  width: 1110px;
-  margin: 140px 0;
+  padding: 8.75rem 0 10.5rem;
+  background-color: var(--color-deep-jungle-green);
+  background-image:
+    url("../img/decorative/about-directors-decoration-left.svg"),
+    url("../img/decorative/about-directors-decoration-right.svg");
+  background-repeat: no-repeat;
+  background-position: left top, right bottom;
 }
 
 .about-directors__title {
+  margin: 0 0 4rem;
+  font-size: 3rem;
+  line-height: 3rem;
   text-align: center;
-  font-family: Livvic;
-  font-size: 48px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 48px;
-  margin: 0 0 64px 0;
 }
 
 .about-directors__grid {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 30px;
-  row-gap: 76px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4.75rem 1.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .about-directors__item {
-  width: 350px;
-  height: 253px;
-  background: #012F34;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  text-align: center;
   position: relative;
 }
 
 .director-card {
-  margin: 32px 0;
+  height: 15.8125rem;
+  text-align: center;
+}
+
+.director-card__front,
+.director-card__back {
+  height: 100%;
+  background-color: var(--color-sacramento-green);
 }
 
 .director-card__front {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
+  padding-top: 2rem;
 }
 
 .director-card__picture {
-  width: 96px;
-  height: 96px;
-  border-radius: 48px;
+  display: block;
+  width: 6rem;
+  height: 6rem;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  outline: 2px solid #c4fffe;
+  object-fit: cover;
 }
 
-.director-card__name {
-  color: #79C8C7;
-  text-align: center;
-  font-family: Livvic;
-  font-size: 18px;
-  font-style: normal;
+.director-card__name,
+.director-card__back-name {
+  margin: 0;
+  font-size: 1.125rem;
   font-weight: 700;
-  line-height: 28px; /* 155.556% */
+  line-height: 1.75rem;
+  color: var(--color-rapture-blue);
 }
 
 .director-card__role {
-  color: #FFF;
-  text-align: center;
-  font-family: Livvic;
-  font-size: 15px;
+  margin: 0;
+  font-size: 0.9375rem;
   font-style: italic;
   font-weight: 500;
-  line-height: 25px; /* 166.667% */
+  line-height: 1.5625rem;
+}
+
+.director-card__back {
+  padding: 2.1875rem 1.5rem 0;
+  background-color: var(--color-dark-green);
+}
+
+.director-card__back[hidden] {
+  display: none;
+}
+
+.director-card__quote {
+  max-width: 15.875rem;
+  margin: 0.5rem auto 0;
+  font-size: 0.9375rem;
+  line-height: 1.5625rem;
+}
+
+.director-card__social {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.director-card__social a {
+  display: flex;
+  color: var(--color-white);
+}
+
+.director-card__social a:hover {
+  color: var(--color-light-coral);
 }
 
 .director-card__toggle {
   position: absolute;
-  bottom: -28px;
-  width: 56px;
-  height: 56px;
-  border-radius: 28px;
-  background-color: #F67E7E;
-  color: #012F34;
-  font-size: 25px;
-  border: none;
+  bottom: -1.75rem;
+  left: 50%;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-left: -1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-light-coral);
+  cursor: pointer;
+}
+
+.director-card__toggle::before,
+.director-card__toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1rem;
+  height: 0.25rem;
+  margin: -0.125rem 0 0 -0.5rem;
+  background-color: var(--color-sacramento-green);
+}
+
+.director-card__toggle::after {
+  transform: rotate(90deg);
+}
+
+.director-card__toggle:hover {
+  background-color: var(--color-rapture-blue);
+}
+
+.director-card__toggle[aria-expanded="true"] {
+  transform: rotate(45deg);
 }
 /* ===== END D06 — DIRECTORS ===== */
 
