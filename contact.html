@@ -85,30 +85,32 @@
           <!-- END D07 / T07 / M07: CONTACT INTRO -->
 
           <!-- START D08 / T08 / M08: CONTACT FORM; ONLY <form class="contact-form">. -->
-          <form class="contact-form" action="#" method="post">
-            <!-- Backend is NOT provided; do not claim actual form submission works. -->
+          <form class="contact-form" action="#" method="post" novalidate>
             <div class="contact-form__field">
               <label for="contact-name">Name</label>
-              <input id="contact-name" name="name" type="text" autocomplete="name" required />
+              <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Name" aria-describedby="contact-name-error" required />
+              <p class="contact-form__error" id="contact-name-error" hidden></p>
             </div>
             <div class="contact-form__field">
               <label for="contact-email">Email Address</label>
-              <input id="contact-email" name="email" type="email" autocomplete="email" required />
+              <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="Email Address" aria-describedby="contact-email-error" required />
+              <p class="contact-form__error" id="contact-email-error" hidden></p>
             </div>
             <div class="contact-form__field">
               <label for="contact-company">Company Name</label>
-              <input id="contact-company" name="company" type="text" autocomplete="organization" />
+              <input id="contact-company" name="company" type="text" autocomplete="organization" placeholder="Company Name" />
             </div>
             <div class="contact-form__field">
               <label for="contact-title-field">Title</label>
-              <input id="contact-title-field" name="title" type="text" autocomplete="organization-title" />
+              <input id="contact-title-field" name="title" type="text" autocomplete="organization-title" placeholder="Title" />
             </div>
             <div class="contact-form__field">
               <label for="contact-message">Message</label>
-              <textarea id="contact-message" name="message" rows="4" required></textarea>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Message" aria-describedby="contact-message-error" required></textarea>
+              <p class="contact-form__error" id="contact-message-error" hidden></p>
             </div>
             <button class="contact-form__submit" type="submit">submit</button>
-            <!-- D08: implement any local UI error feedback only within this form. -->
+            <p class="contact-form__status" role="status"></p>
           </form>
           <!-- END D08 / T08 / M08: CONTACT FORM -->
         </div>

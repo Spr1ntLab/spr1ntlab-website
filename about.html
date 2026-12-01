@@ -59,7 +59,7 @@
     <main id="main-content">
       <!-- START D05 / T05 / M05: ABOUT INTRO; only <section class="about-intro">. Directors are separate. -->
       <section class="about-intro" aria-labelledby="about-title">
-        <div class="about-intro__container">
+        <div class="container about-intro__container">
           <h1 class="about-intro__title" id="about-title">About</h1>
           <div class="about-intro__text-container">
             <span class="about-intro__span"></span>
@@ -72,6 +72,8 @@
           <!-- D05: Figma accent/decorations belong here or to scoped section CSS. -->
           <svg
             class="about-intro__background-svg"
+            aria-hidden="true"
+            focusable="false"
             xmlns="http://www.w3.org/2000/svg"
             width="100"
             height="200"
@@ -333,15 +335,14 @@
 
       <!-- START D05 / T05 / M05: ABOUT CLIENTS; only <section class="about-clients">. -->
       <section class="about-clients" aria-labelledby="clients-title">
-        <div class="about-clients__container">
+        <div class="container about-clients__container">
           <h2 class="about-clients__title" id="clients-title">Some of our clients</h2>
-          <!-- D05: replace text with original Figma logo <img> tags; do not invent logos. -->
           <div class="about-clients__logos-container">
-            <img src="./img/clients/the-verge.svg" alt="" />
-            <img src="./img/clients/TheJakartaPost.svg" alt="" />
-            <img src="./img/clients/The-guardian.svg" alt="" />
-            <img src="./img/clients/techradar.svg" alt="" />
-            <img src="./img/clients/gadgets-now.svg" alt="" />
+            <img src="./img/clients/the-verge.svg" alt="The Verge" />
+            <img src="./img/clients/TheJakartaPost.svg" alt="The Jakarta Post" />
+            <img src="./img/clients/The-guardian.svg" alt="The Guardian" />
+            <img src="./img/clients/techradar.svg" alt="TechRadar" />
+            <img src="./img/clients/gadgets-now.svg" alt="Gadgets Now" />
           </div>
         </div>
         <img class="about-clients__decoration" src="./img/decorative/about-clients-decoration.svg" alt="" />
