@@ -12,18 +12,38 @@ const overlay = nav.querySelector(".site-nav__overlay");
 
 const mobileBreakpoint = window.matchMedia("(max-width: 767px)");
 
+// Background elements for accessibility isolation
+const backgroundElements = document.querySelectorAll(
+  ".site-nav__logo, .site-nav__toggle, main, .site-cta, .site-footer"
+);
+
+// Enable or disable background interaction
+function setBackgroundInert(isInert) {
+  backgroundElements.forEach((element) => {
+    element.inert = isInert;
+  });
+}
+
 // Open mobile menu
 function openMenu() {
   if (!mobileBreakpoint.matches) return;
 
   nav.classList.add("is-open");
+  document.body.style.overflow = "hidden";
+
   toggle.setAttribute("aria-expanded", "true");
   closeButton.focus();
+
+  setBackgroundInert(true);
 }
 
 // Close mobile menu
 function closeMenu() {
+  setBackgroundInert(false);
+
   nav.classList.remove("is-open");
+  document.body.style.overflow = "";
+
   toggle.setAttribute("aria-expanded", "false");
 
   if (mobileBreakpoint.matches) {
@@ -55,20 +75,13 @@ document.addEventListener("keydown", (event) => {
     const firstElement = focusableElements[0];
     const lastElement = focusableElements[focusableElements.length - 1];
 
-    // Return focus to the menu if it is outside
     if (!panel.contains(document.activeElement)) {
       event.preventDefault();
       (event.shiftKey ? lastElement : firstElement).focus();
-    }
-
-    // Shift + Tab: move from first to last element
-    else if (event.shiftKey && document.activeElement === firstElement) {
+    } else if (event.shiftKey && document.activeElement === firstElement) {
       event.preventDefault();
       lastElement.focus();
-    }
-
-    // Tab: move from last to first element
-    else if (!event.shiftKey && document.activeElement === lastElement) {
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
       event.preventDefault();
       firstElement.focus();
     }
