@@ -263,8 +263,23 @@
 }
 /* ===== END M09 — CTA ===== */
 
-/* ===== START M09 — FOOTER | OWNED SELECTORS: .site-footer and children ===== */
+/* ===== START M09 — CTA | OWNED SELECTORS: .site-cta and children ===== */
 @media (max-width: 767px) {
-  /* Add only M09 — FOOTER rules for .site-footer and children here. */
+  .site-cta .container {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    min-height: 18.875rem;
+    padding: 5.1875rem 0;
+  }
+
+  .site-cta__title {
+    width: 100%;
+    max-width: 20.4375rem;
+    font-size: 2rem;
+    line-height: 2rem;
+    text-align: center;
+  }
 }
-/* ===== END M09 — FOOTER ===== */
+/* ===== END M09 — CTA ===== */
