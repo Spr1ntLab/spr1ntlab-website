@@ -252,8 +252,42 @@
 /* =================== MOBILE | 767px and below =================== */
 
 /* ===== START M01 — NAVIGATION | OWNED SELECTORS: .site-header, .site-nav and children ===== */
+
 @media (max-width: 767px) {
-  /* Add only M01 — NAVIGATION rules for .site-header, .site-nav and children here. */
+  .site-header {
+    padding-top: 3rem;
+  }
+
+  .site-nav {
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .site-nav__logo {
+    width: 8rem;
+    height: 2rem;
+  }
+
+  .site-nav__panel {
+    display: none;
+  }
+
+  .site-nav__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .site-nav__toggle img {
+    display: block;
+    width: 1.25rem;
+    height: 1.0625rem;
+  }
 }
 /* ===== END M01 — NAVIGATION ===== */
 
