@@ -8,7 +8,7 @@
     <!-- Fonts loaded on every page; do not add another @import. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Livvic:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Livvic:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
     <!-- CSS order is important: reset, shared base, shared components, page-specific. -->
     <link rel="stylesheet" href="css/normalize.css" />
     <link rel="stylesheet" href="css/general.css" />
@@ -113,38 +113,48 @@
       <section class="home-testimonials" aria-labelledby="testimonials-title">
         <div class="container">
           <h2 class="home-testimonials__title" id="testimonials-title">
-            Delivering real results for top companies. Some of our success stories.
+            Delivering real results for top companies. Some of our
+            <span class="home-testimonials__highlight">success stories.</span>
           </h2>
           <div class="home-testimonials__grid">
             <figure class="home-testimonials__item">
-              <blockquote>
+              <blockquote class="home-testimonials__quote">
                 <p>
                   “The team perfectly fit the specialized skill set required. They focused on the most essential
                   features helping us launch the platform eight months faster than planned.”
                 </p>
               </blockquote>
-              <figcaption><strong>Kady Baker</strong><span>Product Manager at Bookmark</span></figcaption>
-              <!-- D04: add Kady portrait from Figma. -->
+              <figcaption class="home-testimonials__author">
+                <strong class="home-testimonials__name">Kady Baker</strong>
+                <span class="home-testimonials__role">Product Manager at Bookmark</span>
+                <img class="home-testimonials__avatar" src="img/testimonials/testimonial-kady-baker.png" alt="Kady Baker" width="66" height="66" />
+              </figcaption>
             </figure>
             <figure class="home-testimonials__item">
-              <blockquote>
+              <blockquote class="home-testimonials__quote">
                 <p>
                   “We needed to automate our entire onboarding process. The team came in and built out the whole
                   journey. Since going live, user retention has gone through the roof!”
                 </p>
               </blockquote>
-              <figcaption><strong>Aiysha Reese</strong><span>Founder of Manage</span></figcaption>
-              <!-- D04: add Aiysha portrait from Figma. -->
+              <figcaption class="home-testimonials__author">
+                <strong class="home-testimonials__name">Aiysha Reese</strong>
+                <span class="home-testimonials__role">Founder of Manage</span>
+                <img class="home-testimonials__avatar" src="img/testimonials/testimonial-aiysha-reese.png" alt="Aiysha Reese" width="66" height="66" />
+              </figcaption>
             </figure>
             <figure class="home-testimonials__item">
-              <blockquote>
+              <blockquote class="home-testimonials__quote">
                 <p>
                   “Amazing. Our team helped us build an app that delivered a new experience for hiring a physio. The
                   launch was an instant success with 100k downloads in the first month.”
                 </p>
               </blockquote>
-              <figcaption><strong>Arthur Clarke</strong><span>Co-founder of MyPhysio</span></figcaption>
-              <!-- D04: add Arthur portrait from Figma. -->
+              <figcaption class="home-testimonials__author">
+                <strong class="home-testimonials__name">Arthur Clarke</strong>
+                <span class="home-testimonials__role">Co-founder of MyPhysio</span>
+                <img class="home-testimonials__avatar" src="img/testimonials/testimonial-arthur-clarke.png" alt="Arthur Clarke" width="66" height="66" />
+              </figcaption>
             </figure>
           </div>
         </div>

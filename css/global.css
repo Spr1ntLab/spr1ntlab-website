@@ -101,6 +101,8 @@
   gap: 2rem;
   min-height: 12.5rem;
   padding-inline: 6.125rem 5.9375rem;
+  /* Keep the title clear of the 200px left decoration when the side margin shrinks (1024–1279px). */
+  padding-left: max(6.125rem, calc(14.375rem - (100vw - min(100vw - 3rem, 69.375rem)) / 2));
 }
 
 .site-cta__title {
