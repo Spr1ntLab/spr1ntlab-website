@@ -1,4 +1,4 @@
-name: HTML check
+name: HTML and CSS check
 
 on:
   pull_request:
@@ -8,16 +8,61 @@ permissions:
   contents: read
 
 jobs:
-  html-check:
-    name: HTML check
+  code-check:
+    name: HTML and CSS check
     runs-on: ubuntu-latest
 
     steps:
       - name: Get project files
         uses: actions/checkout@v7
 
-      - name: Check that index.html exists
-        run: test -f index.html
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
-      - name: Check that HTML tag exists
-        run: grep -qi "<html" index.html
+      - name: Install HTML and CSS checkers
+        run: npm install --no-save --no-package-lock html-validate stylelint stylelint-config-recommended
+
+      - name: Validate HTML
+        run: npx html-validate "**/*.html"
+
+      - name: Check for exactly one H1 on each page
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class H1Counter(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.count = 0
+
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "h1":
+                      self.count += 1
+
+          pages = [
+              path for path in Path(".").rglob("*.html")
+              if ".git" not in path.parts and "node_modules" not in path.parts
+          ]
+
+          if not pages:
+              raise SystemExit("No HTML pages found.")
+
+          failed = False
+          for page in pages:
+              checker = H1Counter()
+              checker.feed(page.read_text(encoding="utf-8"))
+              if checker.count != 1:
+                  print(f"{page}: expected 1 <h1>, found {checker.count}")
+                  failed = True
+
+          if failed:
+              raise SystemExit(1)
+
+          print(f"Checked {len(pages)} HTML page(s): each has exactly one <h1>.")
+          PY
+
+      - name: Check CSS
+        run: npx stylelint "**/*.css"
