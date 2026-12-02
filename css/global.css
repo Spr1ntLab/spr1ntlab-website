@@ -233,7 +233,26 @@
 
 /* ===== START T01 — NAVIGATION | OWNED SELECTORS: .site-header, .site-nav and children ===== */
 @media (max-width: 1023px) {
+.site-header {
+  padding-top: 3.8rem;
+}
+
+.site-nav__links {
+  gap: 3.4rem;
+}
+
+.site-nav__logo {
+  margin-left: 2.3125rem;
+  gap: 3.44rem;
+}
+
   /* Add only T01 — NAVIGATION rules for .site-header, .site-nav and children here. */
+
+.site-nav__contact {
+  margin-right: 2.0625rem;
+}
+
+
 }
 /* ===== END T01 — NAVIGATION ===== */
 
