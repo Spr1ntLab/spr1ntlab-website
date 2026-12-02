@@ -163,23 +163,40 @@
   grid-template-columns: 1fr;
   justify-items: center;
   text-align: center;
+  padding-top: 5.25rem;
+  gap: 1.5rem;
 }
 
 .home-hero {
   background-image: none;
   background-image: url("../img/decorative/bg-home-hero-bottom.svg");
   background-position: 
- right 165px bottom;
+  right 165px bottom;
 }
  
 .home-hero__content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  max-width: 28.5625rem;
 } 
 
-.home-hero__text{
+.home-hero__text {
   text-align: center;
+  font-size: 0.9375rem;
+  line-height: 1.75rem;
+  margin: 0 auto;
+}
+
+.home-hero__title {
+  font-size: 4rem;
+  line-height: 3.5rem;
+  width: 100%;
+  margin: 0;
+}
+
+.home-hero__line{
+  display: none;
 }
 
   /* Add only T02 — HOME HERO rules for .home-hero and children here. */
