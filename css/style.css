@@ -269,11 +269,19 @@
 
 /* ===== START M02 — HOME HERO | OWNED SELECTORS: .home-hero and children ===== */
 @media (max-width: 767px) {
+  .home-hero {
+    min-height: 30.4375rem;
+    background-image: url("../img/decorative/bg-home-hero-bottom.svg");
+    background-position: center bottom;
+    background-size: 22.375rem 6.25rem;
+  }
+
   .home-hero .container {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     text-align: center;
     padding-top: 5rem;
+    padding-bottom: 12.3125rem;
   }
 
   .home-hero__title,
