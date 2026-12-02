@@ -166,14 +166,28 @@
 @media (max-width: 1023px) {
 .home-features .container {
   grid-template-columns: 1fr;
+  width: 35.812rem;
 }
 
 .home-features__list {
   display: flex;
   flex-direction: column;
-  align-items: start;
+  align-items: center;
   text-align: left;
 }
+
+.home-features__title {
+  font-size: 2rem;
+  line-height: 2rem;
+  max-width: 27.812rem;
+}
+
+.home-features__content {
+  font-size: 0.9375rem;
+  line-height: 1.5625rem;
+  max-width: 29.875rem;  
+}
+
 
   /* Add only T03 — HOME BENEFITS rules for .home-features and children here. */
 }
