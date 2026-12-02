@@ -164,6 +164,17 @@
 
 /* ===== START T03 — HOME BENEFITS | OWNED SELECTORS: .home-features and children ===== */
 @media (max-width: 1023px) {
+.home-features .container {
+  grid-template-columns: 1fr;
+}
+
+.home-features__list {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  text-align: left;
+}
+
   /* Add only T03 — HOME BENEFITS rules for .home-features and children here. */
 }
 /* ===== END T03 — HOME BENEFITS ===== */
