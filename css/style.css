@@ -6,9 +6,7 @@
 /* Add only D02 — HOME HERO rules for .home-hero and children here. */
 .home-hero {
   min-height: 36.19rem;
-  background-image:
-    url("../img/decorative/bg-home-hero-left.svg"),
-    url("../img/decorative/bg-home-hero-bottom.svg");
+  background-image: url("../img/decorative/bg-home-hero-left.svg"), url("../img/decorative/bg-home-hero-bottom.svg");
   background-repeat: no-repeat;
   background-position:
     left min(0rem, calc((100vw - min(100vw - 3rem, 69.375rem)) / 2 - 7.25rem)) top 129px,
@@ -284,6 +282,10 @@
     max-width: 20.4375rem;
   }
 
+  .home-hero__title {
+    font-size: 2.5rem;
+  }
+
   .home-hero__content {
     align-items: center;
   }
@@ -293,6 +295,7 @@
   }
 
   .home-hero__text {
+    font-size: 0.9375rem;
     margin-top: 1.125rem;
   }
 }
