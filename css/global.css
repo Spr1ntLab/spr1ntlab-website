@@ -235,22 +235,33 @@
 @media (max-width: 1023px) {
 .site-header {
   padding-top: 3.8rem;
+  max-width: 100%;
+}
+
+.site-nav {
+  gap: 3.4rem;
+  width: 100%;
 }
 
 .site-nav__links {
-  gap: 3.4rem;
+  gap: 2.75rem; 
+}
+
+.site-nav__panel {
+  max-width: 100%;
+  margin-right: 3rem;
 }
 
 .site-nav__logo {
-  margin-left: 2.3125rem;
+  margin-left: 1rem;
   gap: 3.44rem;
+  width: 7.9975rem;
+  height: 2rem;
 }
 
   /* Add only T01 — NAVIGATION rules for .site-header, .site-nav and children here. */
 
-.site-nav__contact {
-  margin-right: 2.0625rem;
-}
+
 
 
 }
