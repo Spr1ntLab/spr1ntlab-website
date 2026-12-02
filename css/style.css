@@ -185,12 +185,17 @@
 .home-features__content {
   font-size: 0.9375rem;
   line-height: 1.5625rem;
-  max-width: 29.875rem;  
+  width: 29.875rem;  
 }
 
+.home-features::after {
+ bottom: auto;
+ top: 0;
+}
 
+}
   /* Add only T03 — HOME BENEFITS rules for .home-features and children here. */
-}
+
 /* ===== END T03 — HOME BENEFITS ===== */
 
 /* ===== START T04 — HOME TESTIMONIALS | OWNED SELECTORS: .home-testimonials and children ===== */
