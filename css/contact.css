@@ -65,24 +65,73 @@
   flex-direction: column;
   gap: 16px;
   width: 100%;
+  margin: 0;
+  min-width: 0;
 }
+
 .contact-form__field {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+}
+
+.contact-form__field label {
+  color: var(--color-white);
+  font: inherit;
 }
 
 .contact-form__field input,
 .contact-form__field textarea {
+  display: block;
   width: 100%;
+  min-width: 0;
   background: transparent;
   border: none;
   border-bottom: 1px solid var(--color-rapture-blue);
+  border-radius: 0;
   color: var(--color-white);
   padding: 8px 0;
   font: inherit;
-  border-radius: 0;
+  box-sizing: border-box;
 }
+
+.contact-form__field input {
+  height: 40px;
+}
+
+.contact-form__field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.contact-form__field input:focus,
+.contact-form__field textarea:focus {
+  outline: 2px solid transparent;
+  border-bottom: 2px solid var(--color-rapture-blue);
+}
+
+.contact-form__field input[aria-invalid="true"],
+.contact-form__field textarea[aria-invalid="true"] {
+  border-bottom: 2px solid var(--color-light-coral);
+}
+
+.contact-form__field input[aria-invalid="true"]:focus,
+.contact-form__field textarea[aria-invalid="true"]:focus {
+  border-bottom: 2px solid var(--color-light-coral);
+}
+
+.contact-form__email-error {
+  color: var(--color-light-coral);
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 4px 0 0;
+}
+
+.contact-form__email-error[hidden] {
+  display: none;
+}
+
 .contact-form__submit {
   align-self: flex-start;
   width: 123px;
@@ -95,19 +144,14 @@
   font-weight: 700;
   cursor: pointer;
 }
-.contact-form__field input:focus,
-.contact-form__field textarea:focus {
-  outline: none;
-  border-bottom: 2px solid var(--color-rapture-blue);
-}
-
-.contact-form__field input:invalid:not(:placeholder-shown),
-.contact-form__field textarea:invalid:not(:placeholder-shown) {
-  border-bottom: 2px solid var(--color-light-coral);
-}
 
 .contact-form__submit:hover {
-   background-color: var(--color-white);
+  background-color: var(--color-white);
+}
+
+.contact-form__submit:focus-visible {
+  outline: 2px solid var(--color-light-coral);
+  outline-offset: 3px;
 }
 /* ===== END D08 — CONTACT FORM ===== */
 
