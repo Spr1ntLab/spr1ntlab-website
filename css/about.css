@@ -346,9 +346,35 @@
 /* ===== END M05 — ABOUT INTRO ===== */
 
 /* ===== START M06 — DIRECTORS | OWNED SELECTORS: .about-directors, .director-card and children ===== */
-@media (max-width: 767px) {
-  /* Add only M06 — DIRECTORS rules for .about-directors, .director-card and children here. */
+@media (width < 768px) {
+  .about-directors {
+    overflow: hidden;
+  }
+
+  .about-directors::before {
+    top: -6.25rem;
+  }
+
+  .about-directors-container {
+    margin: 5.5rem 0 7.25rem;
+  }
+
+  .about-directors__title {
+    font-size: 2rem;
+    line-height: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .about-directors__grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3.25rem;
+  }
+
+  .director-card__quote {
+    max-width: 14.666rem;
+  }
 }
+
 /* ===== END M06 — DIRECTORS ===== */
 
 /* ===== START M05 — ABOUT CLIENTS | OWNED SELECTORS: .about-clients and children ===== */
