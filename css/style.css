@@ -311,9 +311,35 @@
 
 /* ===== START M03 — HOME BENEFITS | OWNED SELECTORS: .home-features and children ===== */
 @media (width < 768px) {
+  .home-features {
+    padding-block: 4rem;
+  }
+
+  .home-features::after {
+    top: 0;
+    bottom: auto;
+  }
+
   .home-features > .container {
     grid-template-columns: minmax(0, 1fr);
     column-gap: 0;
+  }
+
+  .home-features__title {
+    max-width: 15rem;
+    margin-top: 2.25rem;
+    font-size: 2rem;
+    line-height: 2rem;
+    text-align: left;
+  }
+
+  .home-features__title::before {
+    top: -2.25rem;
+  }
+
+  .home-features__list {
+    margin-top: 3.5rem;
+    gap: 3rem;
   }
 
   .home-features__item {
@@ -321,13 +347,6 @@
     align-items: center;
     gap: 1rem;
     text-align: center;
-  }
-
-  .home-features__title {
-    max-width: 15rem;
-    font-size: 2rem;
-    line-height: 2rem;
-    text-align: left;
   }
 
   .home-features__content {
