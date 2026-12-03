@@ -310,8 +310,15 @@
 /* ===== END M02 — HOME HERO ===== */
 
 /* ===== START M03 — HOME BENEFITS | OWNED SELECTORS: .home-features and children ===== */
-@media (max-width: 767px) {
-  /* Add only M03 — HOME BENEFITS rules for .home-features and children here. */
+@media (width < 768px) {
+  .home-features > .container {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .home-features__item {
+    flex-direction: column;
+  }
 }
 /* ===== END M03 — HOME BENEFITS ===== */
 
