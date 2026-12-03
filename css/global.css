@@ -245,8 +245,28 @@
 
 /* ===== START T09 — FOOTER | OWNED SELECTORS: .site-footer and children ===== */
 @media (max-width: 1023px) {
-  /* Add only T09 — FOOTER rules for .site-footer and children here. */
+.site-cta {
+  width: 48rem;
+  height: 12.5rem;
+  background-position:left 0 top 4.875rem;
 }
+
+.site-cta__title {
+  font-size: 2rem;
+  line-height: 2rem;
+  flex-shrink: 0;
+}
+
+.site-cta .container {
+  display: flex;
+  align-items: center;
+  gap: 5.25rem; 
+}
+
+}
+
+  /* Add only T09 — FOOTER rules for .site-footer and children here. */
+
 /* ===== END T09 — FOOTER ===== */
 
 /* =================== MOBILE | 767px and below =================== */
