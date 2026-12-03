@@ -185,9 +185,14 @@
 @media (768px <= width < 1024px) {
   /* Add only T07 — CONTACT LAYOUT + INTRO rules for .contact-content, .contact-content__layout, .contact-content__intro and children EXCLUDING .contact-form here. */
 
+  .contact-content {
+    padding-block: 7rem;
+  }
+
   .contact-content__layout {
     grid-template-columns: minmax(0, 33.75rem);
     justify-content: center;
+    row-gap: 4rem;
   }
 
   .contact-content__intro {
@@ -209,6 +214,16 @@
 
   .contact-content__topics {
     gap: 0.5rem;
+  }
+
+  .contact-content__decoration {
+    top: 6.5rem;
+    left: 0;
+    transform: none;
+  }
+
+  .contact-content__decoration-right {
+    height: 13.875rem;
   }
 }
 /* ===== END T07 — CONTACT LAYOUT + INTRO ===== */
