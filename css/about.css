@@ -369,7 +369,12 @@
     grid-template-columns: minmax(0, 1fr);
     row-gap: 3.25rem;
   }
+
+  .director-card__quote {
+    max-width: 14.666rem;
+  }
 }
+
 /* ===== END M06 — DIRECTORS ===== */
 
 /* ===== START M05 — ABOUT CLIENTS | OWNED SELECTORS: .about-clients and children ===== */
