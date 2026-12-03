@@ -86,10 +86,7 @@
 .about-directors-container {
   display: flex;
   flex-direction: column;
-  width: min(
-    calc(100% - 2 * var(--page-gutter)),
-    var(--container-max)
-  );
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--container-max));
   margin: 8.75rem 0 10.5rem;
 }
 
@@ -136,7 +133,7 @@
   border-radius: 50%;
   object-fit: cover;
   outline: 0.125rem solid #c4fffe;
-   margin-bottom: 1rem;
+  margin-bottom: 1rem;
 }
 
 .director-card__name {
@@ -185,7 +182,7 @@
 .director-card__toggle::after {
   width: 0.25rem;
   height: 1rem;
-} 
+}
 
 .director-card__front[hidden],
 .director-card__back[hidden] {
@@ -315,7 +312,6 @@
 }
 /* ===== END D05 — ABOUT CLIENTS ===== */
 
-
 /* =================== TABLET | 1023px and below =================== */
 
 /* ===== START T05 — ABOUT INTRO | OWNED SELECTORS: .about-intro and children ===== */
@@ -325,8 +321,22 @@
 /* ===== END T05 — ABOUT INTRO ===== */
 
 /* ===== START T06 — DIRECTORS | OWNED SELECTORS: .about-directors, .director-card and children ===== */
-@media (max-width: 1023px) {
-  /* Add only T06 — DIRECTORS rules for .about-directors, .director-card and children here. */
+@media (768px <= width < 1024px) {
+  .about-directors-container {
+    width: min(calc(100% - 2 * var(--page-gutter)), 35.8125rem);
+    margin: 6.25rem 0 8rem;
+  }
+
+  .about-directors__title {
+    font-size: 2rem;
+    line-height: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .about-directors__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.6875rem;
+  }
 }
 /* ===== END T06 — DIRECTORS ===== */
 
@@ -335,7 +345,6 @@
   /* Add only T05 — ABOUT CLIENTS rules for .about-clients and children here. */
 }
 /* ===== END T05 — ABOUT CLIENTS ===== */
-
 
 /* =================== MOBILE | 767px and below =================== */
 
