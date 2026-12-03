@@ -182,8 +182,49 @@
 /* =================== TABLET | 1023px and below =================== */
 
 /* ===== START T07 — CONTACT LAYOUT + INTRO | OWNED SELECTORS: .contact-content, .contact-content__layout, .contact-content__intro and children EXCLUDING .contact-form ===== */
-@media (max-width: 1023px) {
+@media (768px <= width < 1024px) {
   /* Add only T07 — CONTACT LAYOUT + INTRO rules for .contact-content, .contact-content__layout, .contact-content__intro and children EXCLUDING .contact-form here. */
+
+  .contact-content {
+    padding-block: 7rem;
+  }
+
+  .contact-content__layout {
+    grid-template-columns: minmax(0, 33.75rem);
+    justify-content: center;
+    row-gap: 4rem;
+  }
+
+  .contact-content__intro {
+    width: 100%;
+    max-width: 32.1875rem;
+    margin-inline: auto;
+  }
+
+  .contact-content__title {
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .contact-content__subtitle {
+    margin-bottom: 1.5rem;
+    line-height: 3rem;
+    text-align: center;
+  }
+
+  .contact-content__topics {
+    gap: 0.5rem;
+  }
+
+  .contact-content__decoration {
+    top: 6.5rem;
+    left: 0;
+    transform: none;
+  }
+
+  .contact-content__decoration-right {
+    height: 13.875rem;
+  }
 }
 /* ===== END T07 — CONTACT LAYOUT + INTRO ===== */
 
