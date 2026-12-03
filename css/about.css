@@ -346,7 +346,7 @@
 /* ===== END M05 — ABOUT INTRO ===== */
 
 /* ===== START M06 — DIRECTORS | OWNED SELECTORS: .about-directors, .director-card and children ===== */
-@media (max-width: 767px) {
+@media (width < 768px) {
   .about-directors {
     overflow: hidden;
   }
