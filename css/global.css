@@ -277,7 +277,7 @@
 
 /* ===== START M01 — NAVIGATION | OWNED SELECTORS: .site-header, .site-nav and children ===== */
 
-@media (max-width: 767px) {
+@media (width < 768px) {
   .site-header {
     padding-top: 3rem;
   }
