@@ -182,8 +182,13 @@
 /* =================== TABLET | 1023px and below =================== */
 
 /* ===== START T07 — CONTACT LAYOUT + INTRO | OWNED SELECTORS: .contact-content, .contact-content__layout, .contact-content__intro and children EXCLUDING .contact-form ===== */
-@media (max-width: 1023px) {
+@media (768px <= width < 1024px) {
   /* Add only T07 — CONTACT LAYOUT + INTRO rules for .contact-content, .contact-content__layout, .contact-content__intro and children EXCLUDING .contact-form here. */
+
+  .contact-content__layout {
+    grid-template-columns: minmax(0, 33.75rem);
+    justify-content: center;
+  }
 }
 /* ===== END T07 — CONTACT LAYOUT + INTRO ===== */
 
