@@ -189,6 +189,27 @@
     grid-template-columns: minmax(0, 33.75rem);
     justify-content: center;
   }
+
+  .contact-content__intro {
+    width: 100%;
+    max-width: 32.1875rem;
+    margin-inline: auto;
+  }
+
+  .contact-content__title {
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .contact-content__subtitle {
+    margin-bottom: 1.5rem;
+    line-height: 3rem;
+    text-align: center;
+  }
+
+  .contact-content__topics {
+    gap: 0.5rem;
+  }
 }
 /* ===== END T07 — CONTACT LAYOUT + INTRO ===== */
 
