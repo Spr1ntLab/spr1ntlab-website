@@ -63,7 +63,7 @@
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
   width: 100%;
   margin: 0;
   min-width: 0;
@@ -72,13 +72,18 @@
 .contact-form__field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
   min-width: 0;
 }
 
 .contact-form__field label {
   color: var(--color-white);
-  font: inherit;
+  font-family: "Livvic", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 25px;
+  letter-spacing: -0.12px;
+  opacity: 0.6;
 }
 
 .contact-form__field input,
@@ -91,17 +96,20 @@
   border-bottom: 1px solid var(--color-rapture-blue);
   border-radius: 0;
   color: var(--color-white);
-  padding: 8px 0;
-  font: inherit;
+  padding: 0;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 16px;
   box-sizing: border-box;
 }
 
 .contact-form__field input {
-  height: 40px;
+  height: 17px;
 }
 
 .contact-form__field textarea {
-  min-height: 100px;
+  height: 59px;
+  min-height: 59px;
   resize: vertical;
 }
 
@@ -152,6 +160,17 @@
 .contact-form__submit:focus-visible {
   outline: 2px solid var(--color-light-coral);
   outline-offset: 3px;
+}
+@media (min-width: 1024px) {
+  .contact-form {
+    position: relative;
+    left: 14px;
+  }
+
+  .contact-form__field {
+    position: relative;
+    left: 2px;
+  }
 }
 /* ===== END D08 — CONTACT FORM ===== */
 
