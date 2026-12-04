@@ -4,42 +4,48 @@
 
 /* ===== START D05 — ABOUT INTRO | OWNED SELECTORS: .about-intro and children ===== */
 /* Add only D05 — ABOUT INTRO rules for .about-intro and children here. */
-.about-intro__container {
-  display: flex;
-  width: 1110px;
-  height: 156px;
-  justify-self: center;
-  gap: 30px;
-  margin: 120px 0;
+.about-intro {
+  position: relative;
 }
 
-#about-title {
-  height: 100px;
-  width: 350px;
-  font-size: 64px;
+.about-intro__container {
+  display: grid;
+  grid-template-columns: minmax(0, 21.875rem) minmax(0, 45.625rem);
+  justify-content: space-between;
+  grid-template-rows: minmax(9.75rem, auto);
+  column-gap: 1.875rem;
+  padding-block: 7.5rem;
+  /* Keep the text clear of the 100px right decoration on narrower desktops. */
+  padding-right: max(0rem, calc(7.25rem - (100vw - min(100vw - 3rem, 69.375rem)) / 2));
+}
+
+.about-intro__title {
+  margin: 0;
+  font-size: 4rem;
+  line-height: 3.5rem;
 }
 
 .about-intro__text-container {
   display: flex;
-  gap: 40px;
   flex-direction: column;
+  gap: 2.5rem;
 }
 
 .about-intro__text {
-  width: 730px;
+  margin: 0;
 }
 
 .about-intro__span {
-  width: 50px;
-  height: 4px;
-  flex-shrink: 0;
-  background-color: #F67E7E;
+  display: block;
+  width: 3.125rem;
+  height: 0.25rem;
+  background-color: var(--color-light-coral);
 }
 
 .about-intro__background-svg {
   position: absolute;
-  top: 317px;
-  right: 0px;
+  right: 0;
+  bottom: 0;
 }
 /* ===== END D05 — ABOUT INTRO ===== */
 
@@ -269,18 +275,17 @@
 /* ===== START D05 — ABOUT CLIENTS | OWNED SELECTORS: .about-clients and children ===== */
 /* Add only D05 — ABOUT CLIENTS rules for .about-clients and children here. */
 .about-clients {
-  background: #012F34;
+  background: var(--color-sacramento-green);
   position: relative;
 }
 
 .about-clients__container {
-  padding: 140px 0;
+  padding-block: 140px;
 }
 
 .about-clients__title {
-  color: #FFF;
+  color: var(--color-white);
   text-align: center;
-  font-family: Livvic;
   font-size: 48px;
   font-style: normal;
   font-weight: 700;
@@ -290,8 +295,14 @@
 
 .about-clients__logos-container {
   display: flex;
-  gap: 80px;
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.about-clients__logos-container > img {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .about-clients__logos-container > img {
@@ -335,9 +346,35 @@
 /* ===== END M05 — ABOUT INTRO ===== */
 
 /* ===== START M06 — DIRECTORS | OWNED SELECTORS: .about-directors, .director-card and children ===== */
-@media (max-width: 767px) {
-  /* Add only M06 — DIRECTORS rules for .about-directors, .director-card and children here. */
+@media (width < 768px) {
+  .about-directors {
+    overflow: hidden;
+  }
+
+  .about-directors::before {
+    top: -6.25rem;
+  }
+
+  .about-directors-container {
+    margin: 5.5rem 0 7.25rem;
+  }
+
+  .about-directors__title {
+    font-size: 2rem;
+    line-height: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .about-directors__grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3.25rem;
+  }
+
+  .director-card__quote {
+    max-width: 14.666rem;
+  }
 }
+
 /* ===== END M06 — DIRECTORS ===== */
 
 /* ===== START M05 — ABOUT CLIENTS | OWNED SELECTORS: .about-clients and children ===== */
