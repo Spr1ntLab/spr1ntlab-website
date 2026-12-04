@@ -246,7 +246,7 @@
 /* ===== START T09 — FOOTER | OWNED SELECTORS: .site-footer and children ===== */
 @media (max-width: 1023px) {
 .site-cta {
-  width: 48rem;
+  width: 100%;
   height: 12.5rem;
   background-position:left 0 top 4.875rem;
 }
@@ -260,13 +260,70 @@
 .site-cta .container {
   display: flex;
   align-items: center;
-  gap: 5.25rem; 
-}
-
+  justify-content: flex-start;
+  gap: 5.25rem;
 }
 
   /* Add only T09 — FOOTER rules for .site-footer and children here. */
+.site-footer {
+  min-height: 16.9375rem;
+  width: 100% 
+}
 
+.site-footer .container {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  grid-template-areas:
+  "brand address"
+  "social copy";
+  align-items: start;
+  column-gap: 2rem;
+  row-gap: 2rem; 
+  padding-inline: 1.5rem;
+}
+
+.site-footer__brand {
+  grid-area: brand;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.site-footer__links {
+  flex-wrap: wrap;
+  font-size: 0.9375rem;
+  line-height: 1.5625rem;
+  gap: 1.5rem;
+}
+
+.site-footer__address {
+  grid-area: address;
+  min-width: 0;
+  text-align: right;
+  margin: 0;
+  width: 100%;
+}
+
+.site-footer__social {
+  grid-area: social;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.site-footer__copy {
+  grid-area: copy;
+  text-align: right;
+  min-width: 0;
+}
+
+.site-footer__logo {
+  width: 6rem;
+  height: 1.5rem;
+}
+
+}
 /* ===== END T09 — FOOTER ===== */
 
 /* =================== MOBILE | 767px and below =================== */
