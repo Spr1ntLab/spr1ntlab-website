@@ -83,98 +83,133 @@
   flex-direction: column;
   gap: 1.5rem;
   width: 100%;
-  padding-top: 1rem;
+  padding-top: 0;
 }
 
 .contact-form__field {
   display: flex;
   flex-direction: column;
+  gap: 0;
+  min-width: 0;
 }
 
 .contact-form__field label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  color: var(--color-white);
+  font-family: "Livvic", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 25px;
+  letter-spacing: -0.12px;
+  opacity: 0.6;
 }
-
 .contact-form__field input,
 .contact-form__field textarea {
+  display: block;
   width: 100%;
-  padding: 0 1rem 0.875rem;
-  border: 0;
-  border-bottom: 1px solid var(--color-white);
-  border-radius: 0;
+  min-width: 0;
   background: transparent;
-  font: inherit;
-  font-size: 0.9375rem;
-  line-height: 1.5625rem;
+  border: none;
+  border-bottom: 1px solid var(--color-rapture-blue);
+  border-radius: 0;
   color: var(--color-white);
+  padding: 0;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 16px;
+  box-sizing: border-box;
+}
+
+.contact-form__field input {
+  height: 17px;
 }
 
 .contact-form__field textarea {
-  height: 6.5rem;
+  height: 59px;
+  min-height: 59px;
   resize: vertical;
 }
 
-.contact-form__field input::placeholder,
-.contact-form__field textarea::placeholder {
-  color: var(--color-white);
-  opacity: 0.6;
+.contact-form__field input:focus,
+.contact-form__field textarea:focus {
+  outline: 2px solid transparent;
+  border-bottom: 2px solid var(--color-rapture-blue);
 }
 
-.contact-form__field input:hover,
-.contact-form__field textarea:hover,
-.contact-form__field input:focus-visible,
-.contact-form__field textarea:focus-visible {
-  outline: none;
-  border-bottom-color: var(--color-rapture-blue);
-}
-
-.contact-form__field.is-invalid input,
-.contact-form__field.is-invalid textarea {
+.contact-form__field input[aria-invalid="true"],
+.contact-form__field textarea[aria-invalid="true"] {
   border-bottom: 2px solid var(--color-light-coral);
 }
 
-.contact-form__field.is-invalid input::placeholder,
-.contact-form__field.is-invalid textarea::placeholder {
-  color: var(--color-light-coral);
-  opacity: 1;
+.contact-form__field input[aria-invalid="true"]:focus,
+.contact-form__field textarea[aria-invalid="true"]:focus {
+  border-bottom: 2px solid var(--color-light-coral);
 }
 
+.contact-form__email-error {
+  color: var(--color-light-coral);
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 4px 0 0;
+}
+
+.contact-form__email-error[hidden] {
+  display: none;
+}
+
+.contact-form__submit {
+  align-self: flex-start;
+  width: 123px;
+  height: 48px;
+  background-color: var(--color-white);
+  color: var(--color-dark-green);
+  border: none;
+  border-radius: 24px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-form__submit:hover {
+  background-color: var(--color-white);
+}
+
+.contact-form__submit:focus-visible {
+  outline: 2px solid var(--color-light-coral);
+  outline-offset: 3px;
+}
+@media (min-width: 1024px) {
+  .contact-form {
+    position: relative;
+    left: 14px;
+  }
+
+  .contact-form__field {
+    position: relative;
+    left: 2px;
+  }
+}
 .contact-form__error {
-  margin: 0.5rem 0 0 1rem;
+  margin: 0.5rem 0 1rem;
   font-size: 0.625rem;
   line-height: 1rem;
   font-style: italic;
   color: var(--color-light-coral);
 }
 
-.contact-form__submit {
-  align-self: flex-start;
-  width: 7.6875rem;
-  height: 3rem;
-  border: 0;
-  border-radius: 1.5rem;
-  background-color: var(--color-white);
-  font: inherit;
-  font-size: 1.125rem;
-  line-height: 1.75rem;
-  color: var(--color-sacramento-green);
-  cursor: pointer;
-}
-
-.contact-form__submit:hover {
-  background-color: var(--color-rapture-blue);
-  color: var(--color-white);
-}
-
 .contact-form__status {
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.5625rem;
+}
+.contact-form__status:empty {
+  display: none;
+}
+.contact-form__feedback:empty {
+  display: none;
+}
+.contact-form__field input::placeholder,
+.contact-form__field textarea::placeholder {
+  color: transparent;
 }
 /* ===== END D08 — CONTACT FORM ===== */
 

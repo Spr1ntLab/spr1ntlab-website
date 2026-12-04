@@ -1,50 +1,95 @@
 "use strict";
-// TASK D08 — Contact Form owns this file (contact.html only).
-// UI validation only: there is no backend, so the form never claims a message was sent.
+
+// D08 – Reusable contact form validation.
+// Demo only: no backend or email submission.
 
 const contactForm = document.querySelector(".contact-form");
 
 if (contactForm) {
-  const status = contactForm.querySelector(".contact-form__status");
-  const requiredFields = contactForm.querySelectorAll("[required]");
+  contactForm.noValidate = true;
 
-  const getErrorMessage = (field) => {
-    if (field.validity.valueMissing) return "This field is required";
-    if (field.validity.typeMismatch) return "Please use a valid email address";
-    return "";
-  };
+  const fields = [...contactForm.querySelectorAll("input, textarea")];
 
-  const showFieldState = (field) => {
-    const wrapper = field.closest(".contact-form__field");
-    const error = document.getElementById(`${field.id}-error`);
-    const message = getErrorMessage(field);
+  const feedback = document.createElement("p");
+  feedback.className = "contact-form__feedback";
+  feedback.setAttribute("role", "status");
+  contactForm.append(feedback);
 
-    wrapper.classList.toggle("is-invalid", message !== "");
-    field.setAttribute("aria-invalid", String(message !== ""));
-    error.textContent = message;
-    error.hidden = message === "";
+  function validateField(field, showRequired = false) {
+    const value = field.value.trim();
+    const isRequired = field.required;
+    const isEmpty = value === "";
 
-    return message === "";
-  };
+    const hasError =
+      (!isEmpty && !field.validity.valid) ||
+      (isRequired && isEmpty && showRequired);
 
-  requiredFields.forEach((field) => {
+    let error = document.getElementById(`${field.id}-error`);
+
+    // Reuse the existing email error element.
+    if (field.id === "contact-email") {
+      error = document.getElementById("contact-email-error");
+    }
+
+    if (!error) {
+      error = document.createElement("p");
+      error.id = `${field.id}-error`;
+      error.className = "contact-form__email-error";
+      error.hidden = true;
+      field.after(error);
+    }
+
+    if (!field.hasAttribute("aria-describedby")) {
+      field.setAttribute("aria-describedby", error.id);
+    }
+
+    error.textContent = isEmpty
+      ? "This field is required"
+      : "Please enter a valid value.";
+
+    if (field.type === "email" && !isEmpty) {
+      error.textContent = "Please enter a valid email address.";
+    }
+
+    error.hidden = !hasError;
+    field.setAttribute("aria-invalid", String(hasError));
+
+    return !hasError;
+  }
+
+  fields.forEach((field) => {
     field.addEventListener("input", () => {
-      if (field.getAttribute("aria-invalid") === "true") showFieldState(field);
+      validateField(field, field.dataset.touched === "true");
+      feedback.textContent = "";
+    });
+
+    field.addEventListener("blur", () => {
+      field.dataset.touched = "true";
+      validateField(field, true);
     });
   });
 
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const invalidFields = [...requiredFields].filter((field) => !showFieldState(field));
+    let firstInvalid = null;
 
-    if (invalidFields.length > 0) {
-      status.textContent = "";
-      invalidFields[0].focus();
+    fields.forEach((field) => {
+      field.dataset.touched = "true";
+
+      if (!validateField(field, true) && !firstInvalid) {
+        firstInvalid = field;
+      }
+    });
+
+    if (firstInvalid) {
+      feedback.textContent = "";
+      firstInvalid.focus();
       return;
     }
 
-    status.textContent = "Thanks! This is a demo form, so your message was not sent.";
-    contactForm.reset();
+    feedback.style.color = "#ffffff";
+    feedback.textContent =
+      "Demo only: your message has not been sent.";
   });
 }

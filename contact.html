@@ -1,9 +1,9 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="myteam — building outstanding teams" />
+    <meta name="description" content="myteam вЂ” building outstanding teams" />
     <title>Contact | myteam</title>
     <!-- Fonts loaded on every page; do not add another @import. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,7 +24,7 @@
     <header class="site-header">
       <div class="container">
         <nav class="site-nav" aria-label="Main navigation">
-          <a class="site-nav__logo" href="index.html" aria-label="myteam – Home">
+          <a class="site-nav__logo" href="index.html" aria-label="myteam вЂ“ Home">
             <img src="img/icons/nav-logo.svg" alt="myteam" />
           </a>
           <!-- M01: hamburger button; implement mobile appearance and JS in the Mobile Navigation task. -->
@@ -88,25 +88,30 @@
           <form class="contact-form" action="#" method="post" novalidate>
             <div class="contact-form__field">
               <label for="contact-name">Name</label>
-              <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Name" aria-describedby="contact-name-error" required />
+              <input id="contact-name" name="name" type="text" autocomplete="name" aria-describedby="contact-name-error" required />
               <p class="contact-form__error" id="contact-name-error" hidden></p>
             </div>
             <div class="contact-form__field">
-              <label for="contact-email">Email Address</label>
-              <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="Email Address" aria-describedby="contact-email-error" required />
-              <p class="contact-form__error" id="contact-email-error" hidden></p>
-            </div>
-            <div class="contact-form__field">
+  <label for="contact-email">Email Address</label>
+  <input id="contact-email" name="email" type="email"
+    autocomplete="email" placeholder=""
+    aria-describedby="contact-email-error" required />
+  <p class="contact-form__email-error" id="contact-email-error" hidden>
+    This field is required
+  </p>
+</div>
+<div class="contact-form__field">
+
               <label for="contact-company">Company Name</label>
-              <input id="contact-company" name="company" type="text" autocomplete="organization" placeholder="Company Name" />
+              <input id="contact-company" name="company" type="text" autocomplete="organization" />
             </div>
             <div class="contact-form__field">
               <label for="contact-title-field">Title</label>
-              <input id="contact-title-field" name="title" type="text" autocomplete="organization-title" placeholder="Title" />
+              <input id="contact-title-field" name="title" type="text" autocomplete="organization-title" />
             </div>
             <div class="contact-form__field">
               <label for="contact-message">Message</label>
-              <textarea id="contact-message" name="message" rows="4" placeholder="Message" aria-describedby="contact-message-error" required></textarea>
+              <textarea id="contact-message" name="message" rows="4" aria-describedby="contact-message-error" required></textarea>
               <p class="contact-form__error" id="contact-message-error" hidden></p>
             </div>
             <button class="contact-form__submit" type="submit">submit</button>
