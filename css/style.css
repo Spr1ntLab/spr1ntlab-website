@@ -6,18 +6,17 @@
 /* Add only D02 — HOME HERO rules for .home-hero and children here. */
 .home-hero {
   min-height: 36.19rem;
-  background-image:
-    url("../img/decorative/bg-home-hero-left.svg"),
-    url("../img/decorative/bg-home-hero-bottom.svg");
+  background-image: url("../img/decorative/bg-home-hero-left.svg"), url("../img/decorative/bg-home-hero-bottom.svg");
   background-repeat: no-repeat;
   background-position:
-    left 0px top 129px,
+    left min(0rem, calc((100vw - min(100vw - 3rem, 69.375rem)) / 2 - 7.25rem)) top 129px,
     right 165px bottom;
 }
 
 .home-hero .container {
   display: grid;
-  grid-template-columns: 39.6875rem 27.8125rem;
+  grid-template-columns: minmax(0, 39.6875rem) minmax(0, 27.8125rem);
+  justify-content: space-between;
   column-gap: 1.875rem;
   align-items: start;
   padding-top: 8.0625rem;
@@ -151,7 +150,99 @@
 /* ===== END D03 — HOME BENEFITS ===== */
 
 /* ===== START D04 — HOME TESTIMONIALS | OWNED SELECTORS: .home-testimonials and children ===== */
-/* Add only D04 — HOME TESTIMONIALS rules for .home-testimonials and children here. */
+.home-testimonials {
+  padding-block: 8.75rem;
+  background-color: var(--color-midnight-green);
+  background-image:
+    url("../img/decorative/home-testimonials-decoration-top.svg"),
+    url("../img/decorative/home-testimonials-decoration-bottom.svg");
+  background-repeat: no-repeat;
+  background-position:
+    left top,
+    right bottom;
+}
+
+.home-testimonials__title {
+  max-width: 45.625rem;
+  margin: 0 auto 4rem;
+  font-size: 3rem;
+  line-height: 3rem;
+  text-align: center;
+}
+
+.home-testimonials__highlight {
+  color: var(--color-rapture-blue);
+}
+
+.home-testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.875rem;
+}
+
+.home-testimonials__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  text-align: center;
+}
+
+.home-testimonials__quote {
+  position: relative;
+  margin: 0;
+  padding-top: 1.25rem;
+}
+
+.home-testimonials__quote::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 0;
+  width: 4.1875rem;
+  height: 3.5rem;
+  transform: translateX(-50%);
+  background: url("../img/icons/icon-quotes.svg") no-repeat center / contain;
+}
+
+.home-testimonials__quote p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5625rem;
+}
+
+.home-testimonials__author {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.home-testimonials__name {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  color: var(--color-rapture-blue);
+}
+
+.home-testimonials__role {
+  font-size: 0.9375rem;
+  line-height: 1.5625rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.home-testimonials__avatar {
+  display: block;
+  width: 4.125rem;
+  height: 4.125rem;
+  margin-top: 1rem;
+  border-radius: 50%;
+}
+
 /* ===== END D04 — HOME TESTIMONIALS ===== */
 
 /* =================== TABLET | 1023px and below =================== */
@@ -178,13 +269,92 @@
 
 /* ===== START M02 — HOME HERO | OWNED SELECTORS: .home-hero and children ===== */
 @media (max-width: 767px) {
-  /* Add only M02 — HOME HERO rules for .home-hero and children here. */
+  .home-hero {
+    min-height: 30.4375rem;
+    background-image: url("../img/decorative/bg-home-hero-bottom.svg");
+    background-position: center bottom;
+    background-size: 22.375rem 6.25rem;
+  }
+
+  .home-hero .container {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    padding-top: 5rem;
+    padding-bottom: 12.3125rem;
+  }
+
+  .home-hero__title,
+  .home-hero__content {
+    width: 100%;
+    max-width: 20.4375rem;
+  }
+
+  .home-hero__title {
+    font-size: 2.5rem;
+  }
+
+  .home-hero__content {
+    align-items: center;
+  }
+
+  .home-hero__line {
+    display: none;
+  }
+
+  .home-hero__text {
+    font-size: 0.9375rem;
+    margin-top: 1.125rem;
+  }
 }
 /* ===== END M02 — HOME HERO ===== */
 
 /* ===== START M03 — HOME BENEFITS | OWNED SELECTORS: .home-features and children ===== */
-@media (max-width: 767px) {
-  /* Add only M03 — HOME BENEFITS rules for .home-features and children here. */
+@media (width < 768px) {
+  .home-features {
+    padding-block: 4rem;
+  }
+
+  .home-features::after {
+    top: 0;
+    bottom: auto;
+  }
+
+  .home-features > .container {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .home-features__title {
+    max-width: 15rem;
+    margin-top: 2.25rem;
+    font-size: 2rem;
+    line-height: 2rem;
+    text-align: left;
+  }
+
+  .home-features__title::before {
+    top: -2.25rem;
+  }
+
+  .home-features__list {
+    margin-top: 3.5rem;
+    gap: 3rem;
+  }
+
+  .home-features__item {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .home-features__content {
+    width: 100%;
+    max-width: 20.4375rem;
+    align-items: center;
+    gap: 0.5rem;
+  }
 }
 /* ===== END M03 — HOME BENEFITS ===== */
 

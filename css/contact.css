@@ -6,67 +6,84 @@
 /* ===== START D07 — CONTACT LAYOUT + INTRO | OWNED SELECTORS: .contact-content, .contact-content__layout, .contact-content__intro and children EXCLUDING .contact-form ===== */
 /* Add only D07 — CONTACT LAYOUT + INTRO rules for .contact-content, .contact-content__layout, .contact-content__intro and children EXCLUDING .contact-form here. */
 .contact-content {
-  background-color: var(--color-midnight-green);
-  padding-bottom: 100px;
- position: relative;
+  position: relative;
   overflow: hidden;
+  padding-block: 7.5rem 8.75rem;
+  background-color: var(--color-midnight-green);
 }
+
 .contact-content__layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
+  grid-template-columns: minmax(0, 33.75rem) minmax(0, 33.75rem);
+  justify-content: space-between;
+  column-gap: 1.875rem;
+  align-items: start;
 }
+
+.contact-content__title {
+  margin: 0 0 3.5rem;
+  font-size: 4rem;
+  line-height: 3.5rem;
+}
+
 .contact-content__subtitle {
+  margin: 0 0 2.5rem;
+  font-size: 2rem;
+  line-height: 2rem;
   color: var(--color-light-coral);
 }
-.contact-content__title {
-  font-size: 64px;
-  line-height: 1;
-  margin-bottom: 24px;
-}
+
 .contact-content__topics {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
+
 .contact-content__topic {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
 }
 
 .contact-content__topic img {
-  width: 72px;
-  height: 72px;
+  width: 4.5rem;
+  height: 4.5rem;
   flex-shrink: 0;
 }
+
 .contact-content__decoration {
   position: absolute;
-  top: 10px;
-  left: -25px;
-  width: 100px;
+  top: 50%;
+  /* Slides partly off-screen on narrower desktops so it never covers the topic icons. */
+  left: min(0rem, calc((100vw - min(100vw - 3rem, 69.375rem)) / 2 - 7.25rem));
+  width: 6.25rem;
   height: auto;
+  transform: translateY(-50%);
   pointer-events: none;
 }
+
 .contact-content__decoration-right {
   position: absolute;
-  right: -15px;
+  right: 0;
   bottom: 0;
   width: auto;
-  height: 200px;
+  height: 12.5rem;
   pointer-events: none;
 }
 /* ===== END D07 — CONTACT LAYOUT + INTRO ===== */
 
 /* ===== START D08 — CONTACT FORM | OWNED SELECTORS: .contact-form and children ONLY ===== */
-/* Add only D08 — CONTACT FORM rules for .contact-form and children ONLY here. */
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 1.5rem;
   width: 100%;
-  margin: 0;
-  min-width: 0;
+  padding-top: 1rem;
 }
 
 .contact-form__field {
@@ -87,7 +104,7 @@
 }
 
 .contact-form__field input,
-.contact-form__field textarea {
+.https://github.com/Spr1ntLab/spr1ntlab-website/pull/7/conflict?name=contact.html&ancestor_oid=bf166211826b1fc5b8062cf860acbed5e9bbff3d&base_oid=c4dfa03cea8010f646bee86bd50ec6a0dad9abeb&head_oid=d7ae21fef1e9966a4e8ac6cfa7f91468c69c9cedcontact-form__field textarea {
   display: block;
   width: 100%;
   min-width: 0;
@@ -171,6 +188,19 @@
     position: relative;
     left: 2px;
   }
+}
+.contact-form__error {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.625rem;
+  line-height: 1rem;
+  font-style: italic;
+  color: var(--color-light-coral);
+}
+
+.contact-form__status {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5625rem;
 }
 /* ===== END D08 — CONTACT FORM ===== */
 
