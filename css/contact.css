@@ -83,7 +83,7 @@
   flex-direction: column;
   gap: 1.5rem;
   width: 100%;
-  padding-top: 1rem;
+  padding-top: 0;
 }
 
 .contact-form__field {
@@ -102,9 +102,8 @@
   letter-spacing: -0.12px;
   opacity: 0.6;
 }
-
 .contact-form__field input,
-.https://github.com/Spr1ntLab/spr1ntlab-website/pull/7/conflict?name=contact.html&ancestor_oid=bf166211826b1fc5b8062cf860acbed5e9bbff3d&base_oid=c4dfa03cea8010f646bee86bd50ec6a0dad9abeb&head_oid=d7ae21fef1e9966a4e8ac6cfa7f91468c69c9cedcontact-form__field textarea {
+.contact-form__field textarea {
   display: block;
   width: 100%;
   min-width: 0;
@@ -201,6 +200,10 @@
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.5625rem;
+}
+.contact-form__field input::placeholder,
+.contact-form__field textarea::placeholder {
+  color: transparent;
 }
 /* ===== END D08 — CONTACT FORM ===== */
 
