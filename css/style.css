@@ -260,8 +260,37 @@
 /* ===== END T03 — HOME BENEFITS ===== */
 
 /* ===== START T04 — HOME TESTIMONIALS | OWNED SELECTORS: .home-testimonials and children ===== */
-@media (max-width: 1023px) {
-  /* Add only T04 — HOME TESTIMONIALS rules for .home-testimonials and children here. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .home-testimonials {
+    min-height: 1199px;
+   padding: 100px 0 100px;
+    background-size: auto, auto;
+  }
+
+  .home-testimonials__title {
+    max-width: 573px;
+    font-size: 32px;
+    line-height: 1;
+    margin: 0 auto 48px;
+  }
+  .home-testimonials__highlight {
+  display: inline-block;
+}
+
+  .home-testimonials__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 48px;
+  }
+
+  .home-testimonials__item {
+    width: 100%;
+    max-width: 573px;
+    height: 253px;
+    text-align: center;
+    margin: 0 auto;
+  }
 }
 /* ===== END T04 — HOME TESTIMONIALS ===== */
 
