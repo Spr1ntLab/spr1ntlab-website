@@ -235,8 +235,29 @@
 /* =================== TABLET | 1023px and below =================== */
 
 /* ===== START T01 — NAVIGATION | OWNED SELECTORS: .site-header, .site-nav and children ===== */
-@media (max-width: 1023px) {
-  /* Add only T01 — NAVIGATION rules for .site-header, .site-nav and children here. */
+@media (768px <= width < 1024px) {
+  .site-header {
+    padding-top: 4rem;
+  }
+
+  .site-header .container {
+    width: calc(100% - 5rem);
+  }
+
+  .site-nav {
+    gap: 3rem;
+  }
+
+  .site-nav__logo {
+    width: 8rem;
+    height: 2rem;
+  }
+}
+/* ===== END T01 — NAVIGATION ===== */
+
+
+
+
 }
 /* ===== END T01 — NAVIGATION ===== */
 
@@ -256,7 +277,7 @@
 
 /* ===== START M01 — NAVIGATION | OWNED SELECTORS: .site-header, .site-nav and children ===== */
 
-@media (max-width: 767px) {
+@media (width < 768px) {
   .site-header {
     padding-top: 3rem;
   }

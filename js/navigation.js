@@ -10,7 +10,7 @@ const closeButton = nav.querySelector(".site-nav__close");
 const panel = nav.querySelector(".site-nav__panel");
 const overlay = nav.querySelector(".site-nav__overlay");
 
-const mobileBreakpoint = window.matchMedia("(max-width: 767px)");
+const mobileBreakpoint = window.matchMedia("(width < 768px)");
 
 // Background elements for accessibility isolation
 const backgroundElements = document.querySelectorAll(
