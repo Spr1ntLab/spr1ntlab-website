@@ -356,6 +356,11 @@
 /* ===== START T05 — ABOUT CLIENTS | OWNED SELECTORS: .about-clients and children ===== */
 @media (max-width: 1023px) {
   /* Add only T05 — ABOUT CLIENTS rules for .about-clients and children here. */
+.about-clients {
+  position: relative;
+  overflow: hidden;
+}
+
 .about-clients__logos-container {
   display: flex;
   flex-wrap: wrap;
@@ -375,6 +380,12 @@
 
 .about-clients__container {
   height: 19.3125rem;
+  padding-top: 6rem; 
+}
+
+.about-clients__decoration {
+  position: absolute;
+  top: -6.3rem; 
 }
 
 }
