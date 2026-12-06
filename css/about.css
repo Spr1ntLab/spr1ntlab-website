@@ -321,6 +321,29 @@
 /* ===== START T05 — ABOUT INTRO | OWNED SELECTORS: .about-intro and children ===== */
 @media (max-width: 1023px) {
   /* Add only T05 — ABOUT INTRO rules for .about-intro and children here. */
+.about-intro__container {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  row-gap: 1.5rem;
+  justify-items: center;
+  text-align: center;
+  padding: 5.25rem 1.5rem 7.5rem;
+}
+
+.about-intro__span {
+  display: none;
+}
+
+.about-intro__text-container{
+  width: 100%;
+  max-width: 28.5625rem;
+}
+
+.about-intro__text {
+  font-size: 0.9375rem;
+  line-height: 1.5625rem;
+}
+
 }
 /* ===== END T05 — ABOUT INTRO ===== */
 
